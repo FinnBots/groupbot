@@ -1747,7 +1747,7 @@ if(!HEADLESS){
     else if (r.err){ blip(160,0.08); say(s, r.err, 1600); } }
   cv.addEventListener('pointerdown', e=>{ e.preventDefault(); if (inBeatNow()){ next(s); return; }
     if (!canAct()) return; const p=toGame(e), i=tileAt(p.x,p.y); ui.keys=false; if (i>=0){ pick(i); return; }
-    const h=hintRect(); if (canHint(s) && p.x>=h.x && p.x<=h.x+h.w && p.y>=h.y && p.y<=h.y+h.h) doHint(); });
+    const h=hintRect(); if (canHint(s) && p.x>=h.x && p.x<=h.x+h.w && p.y>=h.y-14 && p.y<=RUN.h-10) doHint(); });
   cv.addEventListener('contextmenu', e=>e.preventDefault());
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){ if (rulesO.classList.contains('show')) closeRules(); else deselect(s); return; }
